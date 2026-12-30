@@ -1,0 +1,30 @@
+manifest = 1
+id = "templates"
+name = "Templates"
+version = "0.1.0"
+description = "Start agents from templates mined from what you started before."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.12,<2"
+
+[optional]
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+services = []
+
+[entry]
+python = "actl_templates:contributor"
+node = "actl_templates.node:contributor"
+
+[uses]
+network = []
+files = [
+    "reads agent records and the event journal of agentctl-core",
+    "writes its own state: <state>/plugins/templates/ledger.json, overrides.json, hub-cache.json",
+]
+programs = []
