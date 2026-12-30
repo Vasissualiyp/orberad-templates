@@ -6,13 +6,13 @@ from collections.abc import Sequence
 from dataclasses import replace
 from typing import Any
 
-from agentctl_core.kernel import log
-from agentctl_core.kernel.clock import Clock
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel import log
+from orberad.kernel.clock import Clock
+from orberad.kernel.errors import Refused
+from orberad.kernel.store import JsonStore
 
-from actl_templates import limits
-from actl_templates.rows import (
+from orberad_templates import limits
+from orberad_templates.rows import (
     Row,
     params_of_row,
     row_from_dict,
@@ -69,8 +69,8 @@ class Ledger:
 
 def _cards_and_projects() -> tuple[dict[str, Any], dict[str, dict[str, str]]]:
     """({ref: annotated card}, {live project id: {"id", "name", "group"}})."""
-    from agentctl_core import groups
-    from agentctl_core.hosts import fleet
+    from orberad import groups
+    from orberad.hosts import fleet
 
     registry = groups.view()
     annotated = groups.annotate(fleet.snapshot(all=True), registry)
@@ -80,8 +80,8 @@ def _cards_and_projects() -> tuple[dict[str, Any], dict[str, dict[str, str]]]:
 
 
 def _read_fleet(automated: Sequence[str]) -> list[Row]:
-    from agentctl_core.hosts import fleet
-    from agentctl_core.model import ids
+    from orberad.hosts import fleet
+    from orberad.model import ids
 
     records = fleet.records(max_age=RECORDS_MAX_AGE_S)
     cards, projects = _cards_and_projects()
@@ -100,8 +100,8 @@ def _read_fleet(automated: Sequence[str]) -> list[Row]:
 
 def read_agent(text: str, *, automated: Sequence[str]) -> tuple[str | None, dict[str, Any]]:
     """(group or None, start parameters) of one agent, for keeping them as a template."""
-    from agentctl_core.hosts import route
-    from agentctl_core.model import ids
+    from orberad.hosts import route
+    from orberad.model import ids
 
     rec = route.resolve(text)
     if rec.parent:
@@ -146,8 +146,8 @@ def _prune(rows: Any, now: float) -> list[Row]:
 
 def worker_pass(stop: Any) -> None:
     """One pass of the web server's worker: only the hub keeps a ledger up to date."""
-    from actl_templates import runtime
-    from actl_templates.hub import is_hub
+    from orberad_templates import runtime
+    from orberad_templates.hub import is_hub
 
     rt = runtime.current()
     if stop.is_set() or not is_hub(rt.config):

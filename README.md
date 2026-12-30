@@ -1,7 +1,7 @@
-# actl-templates
+# orberad-templates
 
 Start agents from templates mined from what you started before. A plugin of
-[agentctl-core](https://github.com/Vasissualiyp/agentctl-core).
+[Orberad](https://github.com/Vasissualiyp/orberad).
 
 ![The Templates page: three ways you often start an agent, each with a Start button](docs/screenshots/desktop.png)
 
@@ -18,35 +18,35 @@ command. [How they are mined](docs/mining.md).
 
 ## What you need
 
-- agentctl-core, interface 1.12 or newer (below 2). No other plugin, program or Python package.
+- Orberad, interface 1.12 or newer (below 2). No other plugin, program or Python package.
 - Some history: a template appears once about three agents were started the same way in a group.
 
 ## Install
 
-1. Install [agentctl-core](https://github.com/Vasissualiyp/agentctl-core) and check it with `actl doctor`.
+1. Install [Orberad](https://github.com/Vasissualiyp/orberad) and check it with `orberad doctor`.
 2. Add the plugin. It shows what it declares and asks before it installs:
 
    ```
-   actl plugin add https://github.com/Vasissualiyp/actl-templates
+   orberad plugin add https://github.com/Vasissualiyp/orberad-templates
    ```
 
-3. If the web server runs, `actl web restart`.
-4. See that it works: `actl templates` lists them (or says that there are none yet), and the web has a *Templates*
+3. If the web server runs, `orberad web restart`.
+4. See that it works: `orberad templates` lists them (or says that there are none yet), and the web has a _Templates_
    page.
 
 **From a checkout** instead of step 2:
 
 ```toml
 [plugins]
-paths = ["~/src/actl-templates"]
+paths = ["~/src/orberad-templates"]
 ```
 
 **Update, switch off, remove** (restart the web server after each):
 
 ```
-actl plugin update templates
-actl plugin disable templates     # back on: actl plugin enable templates
-actl plugin remove templates      # --purge also deletes its state and settings
+orberad plugin update templates
+orberad plugin disable templates     # back on: orberad plugin enable templates
+orberad plugin remove templates      # --purge also deletes its state and settings
 ```
 
 Install it on the hub (`[fleet] hub`), and on every other machine whose command line or agents should list
@@ -56,7 +56,7 @@ templates.
 
 ### The page
 
-*Templates* (on a phone under **More**) shows one group's templates with a Start button and a menu. Starting
+_Templates_ (on a phone under **More**) shows one group's templates with a Start button and a menu. Starting
 opens a sheet with the model, the prompt and a preview of what would happen. Keys: `j`/`k` move, `Enter` opens
 the sheet of the row, `1`-`9` the sheet of the nth. Every agent's menu has **Save as template**.
 
@@ -66,14 +66,14 @@ chip only fills the form.
 ### Commands
 
 ```
-actl templates [ls] [--group G] [--all]
-actl templates pin|unpin|hide|unhide|reset ID
-actl templates rename ID (NAME | --clear)
-actl templates edit ID [--prompt TEXT | --prompt-file FILE | --no-prompt] [--model M | --no-model]
-actl templates order --group G ID...
-actl templates save REF [--group G] [--name NAME]
-actl templates start ID [--prompt TEXT] [--model M] [--host H] [--dry-run]
-actl templates refresh
+orberad templates [ls] [--group G] [--all]
+orberad templates pin|unpin|hide|unhide|reset ID
+orberad templates rename ID (NAME | --clear)
+orberad templates edit ID [--prompt TEXT | --prompt-file FILE | --no-prompt] [--model M | --no-model]
+orberad templates order --group G ID...
+orberad templates save REF [--group G] [--name NAME]
+orberad templates start ID [--prompt TEXT] [--model M] [--host H] [--dry-run]
+orberad templates refresh
 ```
 
 An id may be shortened to a unique prefix. Agents may list and start templates, not change them.
@@ -84,8 +84,8 @@ a saved prompt is refused unless the agent gives a prompt of its own.
 
 ## Settings
 
-| Name | Default | Meaning |
-|---|---|---|
+| Name                | Default                                 | Meaning                              |
+| ------------------- | --------------------------------------- | ------------------------------------ |
 | `automated_origins` | `["runner", "supervisor", "schedules"]` | agents from these origins count half |
 
 ```toml
@@ -119,22 +119,22 @@ program, file, directory or address.
 
 - Start source `templates` in `core.start_sources` ("Common in this group"). `options(ctx)` takes
   `{"group": id}` and returns `{"id", "label", "detail", "disabled", "fill": {"kind", "host", "cwd",
-  "model", "worktree", "tmux_session", "group", "join_project", "prompt"}}` items.
+"model", "worktree", "tmux_session", "group", "join_project", "prompt"}}` items.
 - Record ref namespace `templates`: an agent started from a template has
   `refs["templates"]` set to the template id.
 
 ## Development
 
-Python 3.11 or newer and a checkout of agentctl-core. The plugin itself is not installed: the tests
+Python 3.11 or newer and a checkout of orberad. The plugin itself is not installed: the tests
 load it from this directory.
 
 ```sh
 python -m venv .venv && . .venv/bin/activate
-pip install -e "../agentctl-core[dev]"   # pytest, Playwright, ruff
+pip install -e "../orberad[dev]"   # pytest, Playwright, ruff
 playwright install chromium                    # for the browser tests
 
 python -m pytest -q -m "not e2e"
-python -m pytest -q -m e2e tests/e2e   # needs Playwright; ACTL_SHOTS=DIR keeps the pictures
+python -m pytest -q -m e2e tests/e2e   # needs Playwright; ORBERAD_SHOTS=DIR keeps the pictures
 node --test tests/js/*.test.mjs
 ruff format --check src tests && ruff check src tests
 ```

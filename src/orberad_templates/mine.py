@@ -7,8 +7,8 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from actl_templates import limits
-from actl_templates.rows import Row, model_short, template_id
+from orberad_templates import limits
+from orberad_templates.rows import Row, model_short, template_id
 
 
 @dataclass(frozen=True)

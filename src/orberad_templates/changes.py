@@ -5,12 +5,12 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.model.types import Actor
+from orberad.kernel.errors import Refused
+from orberad.model.types import Actor
 
-from actl_templates import listing, runtime, start
-from actl_templates.hub import Hub
-from actl_templates.ledger import read_agent
+from orberad_templates import listing, runtime, start
+from orberad_templates.hub import Hub
+from orberad_templates.ledger import read_agent
 
 PINNED_FIELDS = ("kind", "host", "cwd", "model", "tmux", "worktree", "project")
 

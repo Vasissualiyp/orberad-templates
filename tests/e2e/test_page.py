@@ -7,11 +7,11 @@ import time
 from pathlib import Path
 
 import pytest
-from agentctl_core.agents import records
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.model.types import Agent
-from agentctl_core.testing.browser import (
+from orberad.agents import records
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.store import JsonStore
+from orberad.model.types import Agent
+from orberad.testing.browser import (
     DESKTOP,
     PHONE,
     assert_clean,
@@ -21,8 +21,8 @@ from agentctl_core.testing.browser import (
 )
 from playwright.sync_api import expect
 
-from actl_templates.ledger import Ledger
 from fixtures import make_history
+from orberad_templates.ledger import Ledger
 
 pytestmark = [pytest.mark.e2e, pytest.mark.usefixtures("browsers")]
 MARKUP = '<img src=x onerror="window.__ran=1"><b>bold</b>'
@@ -228,7 +228,7 @@ def test_save_an_agent_as_a_template(server):
 @pytest.mark.parametrize("scheme", ["light", "dark"])
 @pytest.mark.parametrize(("size", "viewport"), [("desktop", DESKTOP), ("phone", PHONE)])
 def test_pictures(server, tmp_path, scheme, size, viewport):
-    shots = Path(os.environ.get("ACTL_SHOTS") or tmp_path)
+    shots = Path(os.environ.get("ORBERAD_SHOTS") or tmp_path)
     shots.mkdir(parents=True, exist_ok=True)
     with browser_page(viewport=viewport, color_scheme=scheme) as page:
         watch = watch_console(page)

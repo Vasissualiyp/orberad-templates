@@ -11,12 +11,12 @@ from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from typing import Any
 
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.clock import parse
-from agentctl_core.model import ids
-from agentctl_core.model.types import Agent, Card
+from orberad.kernel import redact
+from orberad.kernel.clock import parse
+from orberad.model import ids
+from orberad.model.types import Agent, Card
 
-from actl_templates import limits
+from orberad_templates import limits
 
 _ANY_HOME = re.compile(r"(?:/home|/Users)/[^/]+")
 _WT_SIBLING = re.compile(r"^(?P<main>.+?)-wt-[^/]+(?P<sub>/.*)?$")

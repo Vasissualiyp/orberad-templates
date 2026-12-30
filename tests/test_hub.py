@@ -1,16 +1,16 @@
 import pytest
-from agentctl_core import groups
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.config import Config
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.kernel.journal import Journal
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.model.types import Actor
+from orberad import groups
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.config import Config
+from orberad.kernel.errors import Refused
+from orberad.kernel.journal import Journal
+from orberad.kernel.store import JsonStore
+from orberad.model.types import Actor
 
-from actl_templates import node, overrides, runtime
-from actl_templates.hub import Hub
-from actl_templates.ledger import Ledger
 from fixtures import make_history
+from orberad_templates import node, overrides, runtime
+from orberad_templates.hub import Hub
+from orberad_templates.ledger import Ledger
 
 PERSON = Actor("cli", human=True)
 AGENT = Actor("mcp", human=False, agent="box1/claude-1")

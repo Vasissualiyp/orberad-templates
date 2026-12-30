@@ -6,9 +6,9 @@ import time
 from pathlib import Path
 
 import pytest
-from agentctl_core import groups
-from agentctl_core.model.types import Actor
-from agentctl_core.testing import plugins, web
+from orberad import groups
+from orberad.model.types import Actor
+from orberad.testing import plugins, web
 
 from fixtures import make_history
 
@@ -26,7 +26,7 @@ def home(isolated):
 
 
 def serve(home, paired=None):
-    server = web.ServerProcess(env={"ACTL_HOME": str(home)})
+    server = web.ServerProcess(env={"ORBERAD_HOME": str(home)})
     if paired is None:
         return server, web.pair(server.url, server.pair_link)
     session = web.HttpSession(server.url)

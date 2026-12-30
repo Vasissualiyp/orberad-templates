@@ -5,11 +5,11 @@ import time
 from pathlib import Path
 
 import pytest
-from agentctl_core import groups
-from agentctl_core.model.types import Actor
-from agentctl_core.testing import browser
-from agentctl_core.testing.plugins import home_with
-from agentctl_core.testing.web import ServerProcess
+from orberad import groups
+from orberad.model.types import Actor
+from orberad.testing import browser
+from orberad.testing.plugins import home_with
+from orberad.testing.web import ServerProcess
 
 from fixtures import make_history
 
@@ -30,7 +30,7 @@ def server(isolated):
     home = Path(os.environ["HOME"])
     for name in ("src/demo-project", "notes"):
         (home / name).mkdir(parents=True, exist_ok=True)
-    env = {"ACTL_HOME": str(home_with(ROOT, isolated))}
+    env = {"ORBERAD_HOME": str(home_with(ROOT, isolated))}
     # not plugins.fixture_server: it uses up the pairing link, which the browser needs
     with ServerProcess("--fixture", env=env) as found:
         yield found

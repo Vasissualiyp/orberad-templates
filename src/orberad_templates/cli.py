@@ -1,4 +1,4 @@
-"""`actl templates`: list, keep, change and start templates."""
+"""`orberad templates`: list, keep, change and start templates."""
 
 from __future__ import annotations
 
@@ -8,14 +8,14 @@ import sys
 from pathlib import Path
 from typing import Any, TextIO
 
-from agentctl_core.agents import rails, records
-from agentctl_core.cli import output
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.model.types import Actor
+from orberad.agents import rails, records
+from orberad.cli import output
+from orberad.kernel.errors import Refused
+from orberad.model.types import Actor
 
-from actl_templates import changes, limits, listing, runtime, start
-from actl_templates.hub import Hub, blank_prompts
-from actl_templates.overrides import sees_prompts
+from orberad_templates import changes, limits, listing, runtime, start
+from orberad_templates.hub import Hub, blank_prompts
+from orberad_templates.overrides import sees_prompts
 
 BY = "cli"
 ID_OPS = {

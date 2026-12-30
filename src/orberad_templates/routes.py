@@ -6,14 +6,14 @@ import contextlib
 from collections.abc import Iterator, Mapping
 from typing import Any
 
-from agentctl_core import groups
-from agentctl_core.agents import records
-from agentctl_core.kernel.errors import ActlError, RateLimited, Refused
-from agentctl_core.model.types import StartSpec
-from agentctl_core.web.http import Request, Response
-from agentctl_core.web.routes.session import bad, field
+from orberad import groups
+from orberad.agents import records
+from orberad.kernel.errors import OrberadError, RateLimited, Refused
+from orberad.model.types import StartSpec
+from orberad.web.http import Request, Response
+from orberad.web.routes.session import bad, field
 
-from actl_templates import changes, hub, limits, start
+from orberad_templates import changes, hub, limits, start
 
 REF_MAX = 200
 BY = "web"
@@ -32,7 +32,7 @@ def _audited(req: Request, action: str, target: str | None, args: dict) -> Itera
     result, code = "ok", None
     try:
         yield
-    except ActlError as error:
+    except OrberadError as error:
         code = error.code
         refused = isinstance(error, (Refused, RateLimited))
         result = "denied" if refused else "error"

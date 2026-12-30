@@ -6,13 +6,13 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from agentctl_core.kernel import log
-from agentctl_core.kernel.errors import Ambiguous, NotFound
-from agentctl_core.model.types import HostRow
+from orberad.kernel import log
+from orberad.kernel.errors import Ambiguous, NotFound
+from orberad.model.types import HostRow
 
-from actl_templates import activity, limits, mine, overrides, runtime
-from actl_templates.rows import Row
-from actl_templates.runtime import Runtime
+from orberad_templates import activity, limits, mine, overrides, runtime
+from orberad_templates.rows import Row
+from orberad_templates.runtime import Runtime
 
 FIELDS = (
     *("id", "group", "label", "name", "kind", "model", "alt_models", "host", "cwd", "place"),
@@ -34,7 +34,7 @@ class Inputs:
 
 def _registry() -> tuple[frozenset[str], frozenset[str] | None]:
     """(live project ids, live group ids or None when they cannot be told)."""
-    from agentctl_core import groups
+    from orberad import groups
 
     try:
         registry = groups.view()
@@ -47,7 +47,7 @@ def _registry() -> tuple[frozenset[str], frozenset[str] | None]:
 
 def group_names() -> dict[str, str]:
     """{id: name} of the groups that are not archived."""
-    from agentctl_core import groups
+    from orberad import groups
 
     return {g.id: g.name for g in groups.view().groups if not g.archived}
 
@@ -68,7 +68,7 @@ def group_id(text: str) -> str:
 
 
 def _hosts() -> tuple[tuple[HostRow, ...], str]:
-    from agentctl_core.hosts import fleet, inventory
+    from orberad.hosts import fleet, inventory
 
     own = inventory.hosts()[0].name
     try:

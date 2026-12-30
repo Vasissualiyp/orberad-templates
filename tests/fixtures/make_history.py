@@ -7,14 +7,14 @@ import time
 from dataclasses import replace
 from pathlib import Path
 
-from agentctl_core.kernel.clock import FakeClock, iso
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.model.card import card_of
-from agentctl_core.model.types import Agent, TmuxLoc, Usage
+from orberad.kernel.clock import FakeClock, iso
+from orberad.kernel.store import JsonStore
+from orberad.model.card import card_of
+from orberad.model.types import Agent, TmuxLoc, Usage
 
-from actl_templates import limits
-from actl_templates.ledger import Ledger
-from actl_templates.rows import Row, row_from_record
+from orberad_templates import limits
+from orberad_templates.ledger import Ledger
+from orberad_templates.rows import Row, row_from_record
 
 DAY = 86_400.0
 HOME = "/home/alice"

@@ -1,11 +1,11 @@
 import pytest
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.errors import Conflict, NotFound, Refused
-from agentctl_core.kernel.journal import Journal
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.errors import Conflict, NotFound, Refused
+from orberad.kernel.journal import Journal
+from orberad.kernel.store import JsonStore
 
-from actl_templates import overrides
-from actl_templates.rows import template_id
+from orberad_templates import overrides
+from orberad_templates.rows import template_id
 
 TID = "t-1a2b3c4d"
 PARAMS = {"kind": "claude", "host": "box1", "cwd": "~/x", "model": "opus", "junk": 1}

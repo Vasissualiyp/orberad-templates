@@ -7,13 +7,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.clock import Clock
-from agentctl_core.kernel.config import Config
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.clock import Clock
+from orberad.kernel.config import Config
+from orberad.kernel.store import JsonStore
 
-from actl_templates import limits
-from actl_templates.ledger import Ledger
-from actl_templates.overrides import OverrideOps
+from orberad_templates import limits
+from orberad_templates.ledger import Ledger
+from orberad_templates.overrides import OverrideOps
 
 
 @dataclass

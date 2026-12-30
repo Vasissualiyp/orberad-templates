@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "actl-templates"
+name = "orberad-templates"
 version = "0.1.0"
 description = "Start agents from templates mined from what you started before."
 readme = "README.md"
@@ -13,7 +13,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/actl_templates"]
+packages = ["src/orberad_templates"]
 
 [tool.ruff]
 line-length = 100

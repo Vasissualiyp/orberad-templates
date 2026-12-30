@@ -8,12 +8,12 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Protocol
 
-from agentctl_core.kernel import log
-from agentctl_core.kernel.clock import Clock, iso, parse
-from agentctl_core.kernel.journal import Journal
+from orberad.kernel import log
+from orberad.kernel.clock import Clock, iso, parse
+from orberad.kernel.journal import Journal
 
-from actl_templates import limits
-from actl_templates.rows import Row, utc_day
+from orberad_templates import limits
+from orberad_templates.rows import Row, utc_day
 
 TIMELINE_LIMIT = 2000
 
@@ -141,7 +141,7 @@ def pick(journal_dir: Path, clock: Clock) -> Activity:
 
 def _choose(journal_dir: Path, clock: Clock) -> Activity:
     try:
-        query = importlib.import_module("agentctl_core.timeline").query
+        query = importlib.import_module("orberad.timeline").query
         now = clock.now()
         query(None, (iso(now - 1), iso(now)), None, limit=1)
     except Exception:  # not there, or "planned" (NotImplementedError)

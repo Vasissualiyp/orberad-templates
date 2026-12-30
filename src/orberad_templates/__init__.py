@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.contrib import (
+from orberad.kernel.contrib import (
     AssetBundle,
     CliCommand,
     Policy,
@@ -15,9 +15,9 @@ from agentctl_core.kernel.contrib import (
     StartSource,
     Worker,
 )
-from agentctl_core.kernel.lazy import lazy
+from orberad.kernel.lazy import lazy
 
-from actl_templates import limits, node, runtime
+from orberad_templates import limits, node, runtime
 
 STATIC = Path(__file__).resolve().parent / "static"
 
@@ -60,21 +60,23 @@ class Extension:
         add = api.points.contribute
         worker = Worker(
             "templates-ledger",
-            run=lazy("actl_templates.ledger:worker_pass"),
+            run=lazy("orberad_templates.ledger:worker_pass"),
             every=limits.REFRESH_S,
         )
         add("core.workers", worker)
         command = CliCommand(
             "templates",
             "start templates mined from what you started before",
-            "actl_templates.cli:COMMAND",
+            "orberad_templates.cli:COMMAND",
             inside_agent="allow",
         )
         add("core.cli", command)
         for method, path, name, policy in _ROUTES:
-            add("core.routes", Route(method, path, lazy(f"actl_templates.routes:{name}"), policy))
+            add(
+                "core.routes", Route(method, path, lazy(f"orberad_templates.routes:{name}"), policy)
+            )
         source = StartSource(
-            "templates", "Common in this group", lazy("actl_templates.sources:options")
+            "templates", "Common in this group", lazy("orberad_templates.sources:options")
         )
         add("core.start_sources", source)
         add("core.rate_limits", PREVIEW_RATE)

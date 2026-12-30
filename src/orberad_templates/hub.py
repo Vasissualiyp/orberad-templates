@@ -6,15 +6,15 @@ from collections.abc import Callable, Mapping
 from dataclasses import replace
 from typing import Any
 
-from agentctl_core.kernel.clock import iso
-from agentctl_core.kernel.config import Config
-from agentctl_core.kernel.errors import Refused, StoreError
-from agentctl_core.kernel.types import Actor
-from agentctl_core.model import ids
+from orberad.kernel.clock import iso
+from orberad.kernel.config import Config
+from orberad.kernel.errors import Refused, StoreError
+from orberad.kernel.types import Actor
+from orberad.model import ids
 
-from actl_templates import limits, listing
-from actl_templates.overrides import sees_prompts
-from actl_templates.runtime import Runtime
+from orberad_templates import limits, listing
+from orberad_templates.overrides import sees_prompts
+from orberad_templates.runtime import Runtime
 
 TIMEOUT_S = 30.0
 
@@ -26,7 +26,7 @@ def hub_name(config: Config | None, own: str) -> str:
 
 
 def _own() -> str:
-    from agentctl_core.hosts.inventory import hosts
+    from orberad.hosts.inventory import hosts
 
     return hosts()[0].name
 
@@ -71,7 +71,7 @@ class Hub:
     ) -> None:
         own = own or _own()
         if call is None:
-            from agentctl_core.hosts.node import call
+            from orberad.hosts.node import call
         self.name: str = hub_name(config, own)
         self.local: bool = self.name == own
         self._rt, self._call = rt, call
@@ -181,7 +181,7 @@ def _usable(data: Any) -> bool:
 
 def current() -> Hub:
     """The hub as this process's configuration names it."""
-    from actl_templates import runtime
+    from orberad_templates import runtime
 
     rt = runtime.current()
     return Hub(config=rt.config, rt=rt)

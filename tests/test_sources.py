@@ -1,8 +1,8 @@
 import json
 
-from agentctl_core.model.types import Actor
+from orberad.model.types import Actor
 
-from actl_templates import sources
+from orberad_templates import sources
 
 OWNER = Actor("web")
 PERSON = {"surface": "cli", "human": True, "agent": None, "role": "owner"}

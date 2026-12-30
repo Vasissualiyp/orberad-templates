@@ -18,13 +18,13 @@ commands = []
 services = []
 
 [entry]
-python = "actl_templates:contributor"
-node = "actl_templates.node:contributor"
+python = "orberad_templates:contributor"
+node = "orberad_templates.node:contributor"
 
 [uses]
 network = []
 files = [
-    "reads agent records and the event journal of agentctl-core",
+    "reads agent records and the event journal of orberad",
     "writes its own state: <state>/plugins/templates/ledger.json, overrides.json, hub-cache.json",
 ]
 programs = []

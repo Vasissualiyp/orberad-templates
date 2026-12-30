@@ -1,8 +1,8 @@
-from agentctl_core import groups
-from agentctl_core.model.types import Actor, HostRow
+from orberad import groups
+from orberad.model.types import Actor, HostRow
 
-from actl_templates import listing, rows, runtime
 from fixtures import make_history
+from orberad_templates import listing, rows, runtime
 
 NOW = 1_900_000_000.0
 DAY = 86_400.0
@@ -118,7 +118,7 @@ def test_compute_reads_this_machine(context, tmp_path):
 def _api(ctx):
     from types import SimpleNamespace
 
-    from agentctl_core.kernel.store import JsonStore
+    from orberad.kernel.store import JsonStore
 
     directory = ctx.paths.plugin_state_dir / "templates"
     return SimpleNamespace(

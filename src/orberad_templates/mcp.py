@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.agents import rates, records
-from agentctl_core.kernel.errors import Refused
+from orberad.agents import rates, records
+from orberad.kernel.errors import Refused
 
-from actl_templates import hub, listing, start
+from orberad_templates import hub, listing, start
 
 SHOWN = (
     *("id", "label", "name", "kind", "model", "alt_models", "host", "cwd", "worktree"),

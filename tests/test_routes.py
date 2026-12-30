@@ -6,13 +6,13 @@ import time
 from pathlib import Path
 
 import pytest
-from agentctl_core import groups
-from agentctl_core.model.types import Actor
-from agentctl_core.testing.plugins import fixture_server
-from agentctl_core.testing.web import InProcessServer
+from orberad import groups
+from orberad.model.types import Actor
+from orberad.testing.plugins import fixture_server
+from orberad.testing.web import InProcessServer
 
-from actl_templates import contributor
 from fixtures import make_history
+from orberad_templates import contributor
 
 ROOT = Path(__file__).resolve().parent.parent
 LIST = "/api/x/templates/list"

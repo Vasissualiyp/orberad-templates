@@ -1,10 +1,10 @@
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.kernel.errors import Ambiguous, NotFound, Refused
-from agentctl_core.model.types import Actor
+from orberad.kernel.errors import Ambiguous, NotFound, Refused
+from orberad.model.types import Actor
 
-from actl_templates import start
+from orberad_templates import start
 
 PERSON = Actor("cli", human=True)
 

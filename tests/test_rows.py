@@ -1,10 +1,10 @@
 from dataclasses import replace
 
-from agentctl_core.model.card import card_of
-from agentctl_core.model.types import Agent, TmuxLoc, Usage
+from orberad.model.card import card_of
+from orberad.model.types import Agent, TmuxLoc, Usage
 
-from actl_templates import limits, rows
 from fixtures import make_history
+from orberad_templates import limits, rows
 
 NOW = 1_900_000_000.0
 

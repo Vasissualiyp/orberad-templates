@@ -1,12 +1,12 @@
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock, iso
-from agentctl_core.kernel.journal import Journal
-from agentctl_core.kernel.types import Event
+from orberad.kernel.clock import FakeClock, iso
+from orberad.kernel.journal import Journal
+from orberad.kernel.types import Event
 
-from actl_templates import activity
 from fixtures import make_history
+from orberad_templates import activity
 
 NOW = 1_900_000_000.0
 DAY = 86_400.0

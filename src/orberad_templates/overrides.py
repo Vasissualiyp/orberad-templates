@@ -7,17 +7,17 @@ import copy
 from collections.abc import Callable, Mapping
 from typing import Any
 
-from agentctl_core.hosts.protocol import actor_from
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.clock import Clock, iso
-from agentctl_core.kernel.errors import NotFound, Refused
-from agentctl_core.kernel.journal import Journal
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.kernel.types import Actor, Event
-from agentctl_core.model import ids
+from orberad.hosts.protocol import actor_from
+from orberad.kernel import redact
+from orberad.kernel.clock import Clock, iso
+from orberad.kernel.errors import NotFound, Refused
+from orberad.kernel.journal import Journal
+from orberad.kernel.store import JsonStore
+from orberad.kernel.types import Actor, Event
+from orberad.model import ids
 
-from actl_templates import limits
-from actl_templates.rows import template_id
+from orberad_templates import limits
+from orberad_templates.rows import template_id
 
 _KEEPS = ("pinned", "hidden", "name", "prompt", "model", "saved", "order")
 _NO_ID = ("order", "save")

@@ -9,14 +9,14 @@ from collections.abc import Sequence
 from pathlib import Path
 
 import pytest
-from agentctl_core.agents import records
-from agentctl_core.hosts import fleet
-from agentctl_core.testing.agents import make_context
+from orberad.agents import records
+from orberad.hosts import fleet
+from orberad.testing.agents import make_context
 
-from actl_templates import activity, runtime
 from fixtures import make_history
+from orberad_templates import activity, runtime
 
-pytest_plugins = ["agentctl_core.testing.isolation"]
+pytest_plugins = ["orberad.testing.isolation"]
 
 
 def _forget() -> None:
@@ -55,8 +55,8 @@ def fake_records(context):
 @pytest.fixture
 def demo(context, tmp_path: Path):
     """Two groups, the invented history in the ledger and the directories it names."""
-    from agentctl_core import groups
-    from agentctl_core.model.types import Actor
+    from orberad import groups
+    from orberad.model.types import Actor
 
     for name in ("demo-project", "docs"):
         groups.apply("new", Actor("cli", human=True), None, name=name)
@@ -69,10 +69,10 @@ def demo(context, tmp_path: Path):
 
 def booted_runtime(context):
     """A runtime over the state of this test's home, as register() builds it."""
-    from agentctl_core.kernel.store import JsonStore
+    from orberad.kernel.store import JsonStore
 
-    from actl_templates.ledger import Ledger
-    from actl_templates.overrides import OverrideOps
+    from orberad_templates.ledger import Ledger
+    from orberad_templates.overrides import OverrideOps
 
     own = context.paths.state_dir / "plugins" / "templates"
     store = JsonStore(own / "overrides.json", clock=context.clock)
@@ -84,7 +84,7 @@ def booted_runtime(context):
         cache=JsonStore(own / "hub-cache.json", clock=context.clock),
         journal_dir=context.paths.journal_dir,
         clock=context.clock,
-        log=logging.getLogger("actl.templates"),
+        log=logging.getLogger("orberad.templates"),
         config=context.config,
     )
     runtime.install(rt)

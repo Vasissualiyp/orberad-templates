@@ -1,6 +1,13 @@
 // The Templates page: the templates of one group, each with Start and a menu.
 
-import { errorText, h, openEditSheet, openRenameSheet, openStartSheet, viaOf } from './startsheet.js';
+import {
+  errorText,
+  h,
+  openEditSheet,
+  openRenameSheet,
+  openStartSheet,
+  viaOf,
+} from './startsheet.js';
 import {
   autoLabel,
   canStart,
@@ -204,7 +211,9 @@ export function createTemplatesPage(el, initial, api) {
     const canNew = !readOnly() && sdk.points.get('core.pages', 'new');
     const query = group ? `?group=${encodeURIComponent(group)}` : '';
     const go = () => sdk.nav.go(`/app/new${query}`);
-    const button = canNew ? h('button', { type: 'button', class: 'btn', onclick: go }, 'New agent') : null;
+    const button = canNew
+      ? h('button', { type: 'button', class: 'btn', onclick: go }, 'New agent')
+      : null;
     return h('li', { class: 'placeholder tp-empty' }, h('p', {}, none), button);
   }
 
@@ -221,7 +230,10 @@ export function createTemplatesPage(el, initial, api) {
       : '';
     note.textContent = count + cached;
     list.replaceChildren(...(found.length ? found.map(row) : [empty()]));
-    if (focused) rows().find((r) => r.dataset.id === focused)?.focus();
+    if (focused)
+      rows()
+        .find((r) => r.dataset.id === focused)
+        ?.focus();
   }
 
   check.addEventListener('change', () => {

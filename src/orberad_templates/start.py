@@ -7,12 +7,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.agents import models
-from agentctl_core.kernel.errors import ActlError, Ambiguous, NotFound, Refused
-from agentctl_core.model import ids
-from agentctl_core.model.types import Actor, StartSpec
+from orberad.agents import models
+from orberad.kernel.errors import Ambiguous, NotFound, OrberadError, Refused
+from orberad.model import ids
+from orberad.model.types import Actor, StartSpec
 
-from actl_templates import limits
+from orberad_templates import limits
 
 PREFIX_MIN = 4  # characters after "t-" of a shortened id
 PROMPT_MAX_BYTES = 100_000  # the limit of a start
@@ -52,7 +52,7 @@ def started(result: Any) -> Started:
 
 def start_here(spec: StartSpec) -> Started:
     """The start of the command line and of the tools: core's, with its limits and rules."""
-    from agentctl_core import groups
+    from orberad import groups
 
     return started(groups.start(spec))
 
@@ -86,7 +86,7 @@ def spec_of(
 def _listed(kind: str, catalogue: Callable[[str], Any]) -> set[str]:
     try:
         return {m.id for m in catalogue(kind)}
-    except ActlError:
+    except OrberadError:
         return set()
 
 
@@ -157,7 +157,7 @@ def run(
 ) -> tuple[dict[str, Any], Started | None]:
     """(the answer, what was started). A dry run says why not; a real one raises it."""
     if catalogue is None:
-        from agentctl_core import agents
+        from orberad import agents
 
         catalogue = agents.model_catalogue
     _checked_request(prompt, model, host)

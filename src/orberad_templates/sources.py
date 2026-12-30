@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.kernel import log
-from agentctl_core.model.types import Actor
+from orberad.kernel import log
+from orberad.model.types import Actor
 
-from actl_templates import hub, limits, listing, runtime
-from actl_templates.overrides import sees_prompts
+from orberad_templates import hub, limits, listing, runtime
+from orberad_templates.overrides import sees_prompts
 
 CHIPS = 12  # what core shows of one source
 

@@ -1,13 +1,13 @@
 import json
 
 import pytest
-from agentctl_core import groups
-from agentctl_core.agents import records
-from agentctl_core.kernel.errors import NotFound, RateLimited, Refused
-from agentctl_core.mcp.identity import Caller
-from agentctl_core.model.types import Actor
+from orberad import groups
+from orberad.agents import records
+from orberad.kernel.errors import NotFound, RateLimited, Refused
+from orberad.mcp.identity import Caller
+from orberad.model.types import Actor
 
-from actl_templates import mcp, start
+from orberad_templates import mcp, start
 
 KNOWN = Caller(Actor("mcp", human=False, agent="box1/fake-000000000001"), None, None)
 UNKNOWN = Caller(Actor("mcp", human=False, agent="unknown"), None, None)
@@ -81,9 +81,9 @@ def test_start_goes_through_core_with_the_caller_and_the_daily_cap(rt, one, monk
 
 def test_an_agent_on_another_machine_is_told_that_the_prompt_stays_on_the_hub(rt, one, monkeypatch):
     """The hub gives an agent a listing without prompts: the start must not go on without one."""
-    from agentctl_core.kernel.config import Config
+    from orberad.kernel.config import Config
 
-    from actl_templates import hub, node
+    from orberad_templates import hub, node
 
     def call(host, op, payload, timeout):
         assert (host, op) == ("box2", "templates.list")

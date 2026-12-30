@@ -1,15 +1,15 @@
 """The part that also runs on machines with only the node, and in the process of the tools: the
-two node operations and the two tools (`actl mcp` loads this entry alone)."""
+two node operations and the two tools (`orberad mcp` loads this entry alone)."""
 
 from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.kernel.contrib import McpTool, NodeOp
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.kernel.lazy import lazy
+from orberad.kernel.contrib import McpTool, NodeOp
+from orberad.kernel.errors import Refused
+from orberad.kernel.lazy import lazy
 
-from actl_templates import limits, runtime
+from orberad_templates import limits, runtime
 
 LIST_SCHEMA = {
     "type": "object",
@@ -30,11 +30,11 @@ START_SCHEMA = {
 
 def list_op(payload: dict[str, Any]) -> dict[str, Any]:
     """Node op "templates.list". Anyone may list; only a person gets prompt text."""
-    from agentctl_core.hosts.protocol import actor_from
+    from orberad.hosts.protocol import actor_from
 
-    from actl_templates import listing
-    from actl_templates.hub import blank_prompts
-    from actl_templates.overrides import sees_prompts
+    from orberad_templates import listing
+    from orberad_templates.hub import blank_prompts
+    from orberad_templates.overrides import sees_prompts
 
     group, every = payload.get("group"), payload.get("all", False)
     if group is not None and not (isinstance(group, str) and limits.GROUP_RE.match(group)):
@@ -55,7 +55,7 @@ def _tools() -> tuple[McpTool, McpTool]:
         McpTool(
             "templates_list",
             LIST_SCHEMA,
-            lazy("actl_templates.mcp:list_tool"),
+            lazy("orberad_templates.mcp:list_tool"),
             rails="read",
             description=(
                 "Common ways to start an agent in a group, mined from what was started before "
@@ -65,7 +65,7 @@ def _tools() -> tuple[McpTool, McpTool]:
         McpTool(
             "templates_start",
             START_SCHEMA,
-            lazy("actl_templates.mcp:start_tool"),
+            lazy("orberad_templates.mcp:start_tool"),
             rails="start",
             description=(
                 "Start an agent from a template id of templates_list; prompt and model override it."

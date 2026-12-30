@@ -25,5 +25,5 @@ The hub keeps three files under `<state>/plugins/templates/`, readable by you on
 - `hub-cache.json`: on other machines, the last listings, used for up to 24 hours when the hub
   cannot be reached. Starting never needs the hub.
 
-Other machines reach the hub only through agentctl's node protocol. A hub without a web server can
-run `actl templates refresh` from cron.
+Other machines reach the hub only through Orberad's node protocol. A hub without a web server can
+run `orberad templates refresh` from cron.

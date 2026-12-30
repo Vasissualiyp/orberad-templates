@@ -3,14 +3,14 @@ import stat
 import threading
 
 import pytest
-from agentctl_core import groups
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.config import Config
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.model.types import Actor
+from orberad import groups
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.config import Config
+from orberad.kernel.store import JsonStore
+from orberad.model.types import Actor
 
-from actl_templates import ledger, limits, rows, runtime
 from fixtures import make_history
+from orberad_templates import ledger, limits, rows, runtime
 
 NOW = 1_900_000_000.0
 DAY = 86_400.0

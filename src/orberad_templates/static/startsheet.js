@@ -103,7 +103,11 @@ export function openStartSheet(sdk, t) {
   let blocked = null;
   const note = h('div', { class: 'tp-note', role: 'status' });
   const model = modelInput(sdk, t, t.model);
-  const prompt = h('textarea', { rows: '4', maxlength: '20000', placeholder: 'Nothing is sent when empty' });
+  const prompt = h('textarea', {
+    rows: '4',
+    maxlength: '20000',
+    placeholder: 'Nothing is sent when empty',
+  });
   prompt.value = t.prompt ?? '';
   const start = h('button', { type: 'submit', class: 'btn primary lg' }, 'Start');
   const cancel = h('button', { type: 'button', class: 'btn lg' }, 'Cancel');

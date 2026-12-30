@@ -4,33 +4,33 @@ import sys
 from pathlib import Path
 
 import pytest
-from agentctl_core import builtin
-from agentctl_core.hosts import node
-from agentctl_core.kernel import config as configuration
-from agentctl_core.kernel.boot import boot
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing.plugins import contract
+from orberad import builtin
+from orberad.hosts import node
+from orberad.kernel import config as configuration
+from orberad.kernel.boot import boot
+from orberad.kernel.paths import Paths
+from orberad.testing.plugins import contract
 
-from actl_templates import contributor, runtime
+from orberad_templates import contributor, runtime
 
 ROOT = Path(__file__).resolve().parent.parent
 NODE_ONLY = """
 import sys
-from agentctl_core.kernel import config
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing.plugins import contract
-from agentctl_core.kernel.boot import boot
-from agentctl_core.kernel.corepoints import CorePoints
+from orberad.kernel import config
+from orberad.kernel.paths import Paths
+from orberad.testing.plugins import contract
+from orberad.kernel.boot import boot
+from orberad.kernel.corepoints import CorePoints
 before = set(sys.modules)
-from actl_templates.node import contributor
+from orberad_templates.node import contributor
 booted = boot([CorePoints(), contributor], paths=Paths.from_env(), config=config.Config())
 print(",".join(sorted(o.op for o in booted.points.items("core.node_ops"))))
 for name in set(sys.modules) - before:
     top = name.split(".")[0]
-    if top == "agentctl_core":
+    if top == "orberad":
         if name != top and name.split(".")[1] not in ("kernel", "model", "hosts", "groups"):
             print("outside:", name)
-    elif top != "actl_templates" and top not in sys.stdlib_module_names:
+    elif top != "orberad_templates" and top not in sys.stdlib_module_names:
         print("outside:", name)
 """
 
@@ -61,7 +61,7 @@ def test_what_is_contributed():
     points = booted.points
     assert {"templates.list", "templates.write"} <= {o.op for o in points.items("core.node_ops")}
     command = next(c for c in points.items("core.cli") if c.name == "templates")
-    assert command.target == "actl_templates.cli:COMMAND" and command.inside_agent == "allow"
+    assert command.target == "orberad_templates.cli:COMMAND" and command.inside_agent == "allow"
     routes = [r for r in points.items("core.routes") if r.path.startswith("/api/x/templates/")]
     assert len(routes) == 5
     assert all(r.policy.role == "owner" and r.policy.audit is None for r in routes)
@@ -76,13 +76,13 @@ def test_what_is_contributed():
     worker = next(w for w in points.items("core.workers") if w.id == "templates-ledger")
     assert worker.every == 120
     assert any(s.owner == "templates" for s in points.items("core.settings"))
-    page = ROOT / "src" / "actl_templates" / "static" / "page.js"
+    page = ROOT / "src" / "orberad_templates" / "static" / "page.js"
     assets = [a for a in points.items("core.assets") if a.owner == "templates"]
     assert bool(assets) == page.is_file()
 
 
 def test_the_tools_are_there_in_the_light_boot():
-    """`actl mcp` and `actl node call` load the node entry alone."""
+    """`orberad mcp` and `orberad node call` load the node entry alone."""
     booted = start(full=False)
     names = {
         t.name for t in booted.points.items("core.mcp_tools") if t.name.startswith("templates")
