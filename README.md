@@ -1,5 +1,7 @@
 # orberad-templates
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 Start agents from templates mined from what you started before. A plugin of
 [Orberad](https://github.com/Vasissualiyp/orberad).
 
